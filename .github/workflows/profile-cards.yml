@@ -20,7 +20,7 @@ jobs:
       - name: Generate cards
         env:
           GH_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
-        run: python generate_cards.py --user chahmadraza89 --out profile-cards
+        run: python generate_cards.py --user chahmedraza089 --out profile-cards
 
       - name: Commit changes
         run: |

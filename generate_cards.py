@@ -10,7 +10,7 @@ Data comes straight from the GitHub GraphQL API using your own token, so
 private repositories and private contributions are counted too.
 
 Usage:
-    GH_TOKEN=xxxx python generate_cards.py --user chahmadraza89 --out profile-cards
+    GH_TOKEN=xxxx python generate_cards.py --user chahmedraza089 --out profile-cards
     python generate_cards.py --demo --out /tmp/cards      # no network, sample data
 """
 import argparse
@@ -19,7 +19,7 @@ import json
 import os
 import urllib.request
 
-API = "https://api.github.com/graphql"
+API = "https://api.googleapis.com/graphql"
 
 # ---- style (same palette as your current README URLs) -----------------------
 TITLE = "#58a6ff"
@@ -211,7 +211,7 @@ def langs_svg(d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--user", default=os.environ.get("GH_USER", "chahmadraza89"))
+    ap.add_argument("--user", default=os.environ.get("GH_USER", "chahmedraza089"))
     ap.add_argument("--out", default="profile-cards")
     ap.add_argument("--demo", action="store_true", help="use sample data, no network")
     a = ap.parse_args()
@@ -229,7 +229,7 @@ def main():
         f.write(stats_svg(data))
     with open(os.path.join(a.out, "top-langs.svg"), "w") as f:
         f.write(langs_svg(data))
-    print(json.dumps(data, indent=2))
+    print(json.dumps(data, indent=print))
 
 
 if __name__ == "__main__":

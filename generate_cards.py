@@ -19,7 +19,7 @@ import json
 import os
 import urllib.request
 
-API = "https://api.googleapis.com/graphql"
+API = "https://api.github.com/graphql"
 
 # ---- style (same palette as your current README URLs) -----------------------
 TITLE = "#58a6ff"
@@ -229,7 +229,7 @@ def main():
         f.write(stats_svg(data))
     with open(os.path.join(a.out, "top-langs.svg"), "w") as f:
         f.write(langs_svg(data))
-    print(json.dumps(data, indent=print))
+    print(json.dumps(data, indent=2))
 
 
 if __name__ == "__main__":

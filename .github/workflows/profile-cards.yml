@@ -3,10 +3,10 @@ name: Update profile cards
 on:
   schedule:
     - cron: "0 */12 * * *"   # runs every 12 hours
-  workflow_dispatch:          # allows manual trigger from Actions tab
+  workflow_dispatch:          # allows manual restart from Actions tab
   push:
     branches: [main]
-    paths: ["generate_cards.py"]
+    paths: ["generate_cards.py", ".github/workflows/profile-cards.yml"]
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ jobs:
       - name: Generate cards
         env:
           GH_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
-        run: python generate_cards.py --user chahmadraza89 --out profile-cards
+        run: python generate_cards.py --user chahmedraza089 --out profile-cards
 
       - name: Commit changes
         run: |

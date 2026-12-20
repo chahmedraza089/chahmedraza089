@@ -55,7 +55,7 @@ I'm an **Application Developer & AI Engineer** building high-performance cross-p
     </tr>
     <tr>
       <td colspan="2" align="center">
-        <img width="100%" alt="Contribution streak: total contributions, current streak, and longest streak" src="https://streak-stats.demolab.com?user=chahmedraza089&hide_border=true&card_width=900&card_height=180&background=0d1117&stroke=30363d&ring=58a6ff&fire=ff6600&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=58a6ff&sideLabels=58a6ff&dates=8b949e&timezone=Asia/Karachi" />
+        <img width="100%" alt="Contribution streak: total contributions, current streak, and longest streak" src="https://streak-stats.demolab.com?user=chahmedraza089&hide_border=true&card_width=900&card_height=180&background=00000000&stroke=30363d&ring=58a6ff&fire=ff6600&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=58a6ff&sideLabels=58a6ff&dates=8b949e&timezone=Asia/Karachi" />
       </td>
     </tr>
   </table>

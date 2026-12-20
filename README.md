@@ -44,11 +44,11 @@ I'm an **Application Developer & AI Engineer** building high-performance cross-p
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img width="49%" alt="Ahmad Raza's GitHub stats: commits, pull requests, issues, and stars" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/stats.svg" />
-  <img width="49%" alt="Top Languages" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/top-langs.svg" />
+  <img width="49%" alt="Ahmad Raza's GitHub stats: commits, pull requests, issues, and stars" src="./profile-cards/stats.svg?v=2" />
+  <img width="49%" alt="Top Languages" src="./profile-cards/top-langs.svg?v=2" />
 </p>
 <p align="center">
-  <img width="99%" alt="Contribution streak: total contributions, current streak, and longest streak" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/streak.svg" />
+  <img width="99%" alt="Contribution streak: total contributions, current streak, and longest streak" src="./profile-cards/streak.svg?v=2" />
 </p>
 
 ---

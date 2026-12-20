@@ -1,59 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="210" viewBox="0 0 460 210" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="218" viewBox="0 0 460 218" fill="none">
   <defs>
     <clipPath id="st-clip">
-      <rect x="0.75" y="0.75" width="458.5" height="208.5" rx="20"/>
+      <rect x="0.75" y="0.75" width="458.5" height="216.5" rx="16"/>
     </clipPath>
-    <linearGradient id="st-bg" x1="0" y1="0" x2="460" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B101B"/>
-      <stop offset="55%" stop-color="#0D1320"/>
-      <stop offset="100%" stop-color="#090D16"/>
+    <linearGradient id="st-bg" x1="0" y1="0" x2="460" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11151C"/>
+      <stop offset="50%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0A0D12"/>
     </linearGradient>
-    <linearGradient id="st-glass" x1="0" y1="0" x2="460" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.065"/>
-    </linearGradient>
-    <linearGradient id="st-sheen" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+    <linearGradient id="st-sheen" x1="0" y1="0" x2="0" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="st-border" x1="0" y1="0" x2="460" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.26"/>
+    <linearGradient id="st-border" x1="0" y1="0" x2="460" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.13"/>
     </linearGradient>
-    <filter id="st-blur" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="38"/>
-    </filter>
     
-    <linearGradient id="st-octo" x1="315" y1="62" x2="415" y2="162" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0A84FF"/>
-      <stop offset="100%" stop-color="#30D5C8"/>
+    <radialGradient id="st-halo" cx="362" cy="114" r="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="st-octo" x1="328" y1="80" x2="396" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F7FF"/>
+      <stop offset="55%" stop-color="#A5E3F9"/>
+      <stop offset="100%" stop-color="#60C5E8"/>
     </linearGradient>
-    <filter id="st-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="8" result="b"/>
+    <filter id="st-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     
   </defs>
 
   <g clip-path="url(#st-clip)">
-    <rect x="0" y="0" width="460" height="210" fill="url(#st-bg)"/>
-    <g filter="url(#st-blur)">
-      <circle cx="65" cy="30" r="85" fill="#0A84FF" fill-opacity="0.28"/><circle cx="400" cy="185" r="95" fill="#30D5C8" fill-opacity="0.22"/><circle cx="240" cy="120" r="70" fill="#5E5CE6" fill-opacity="0.14"/>
-    </g>
-    <rect x="0" y="0" width="460" height="210" fill="url(#st-glass)"/>
-    <ellipse cx="161.0" cy="-10" rx="253.0" ry="78" fill="url(#st-sheen)"/>
+    <rect x="0" y="0" width="460" height="218" fill="url(#st-bg)"/>
+    <circle cx="362" cy="114" r="82" fill="url(#st-halo)"/>
+    <rect x="0" y="0" width="460" height="75" fill="url(#st-sheen)"/>
   </g>
 
-  <rect x="0.75" y="0.75" width="458.5" height="208.5" rx="20" stroke="url(#st-border)" stroke-width="1.25"/>
+  <rect x="0.75" y="0.75" width="458.5" height="216.5" rx="16" stroke="url(#st-border)" stroke-width="1"/>
   
-    <text x="26" y="37" fill="#64D2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2">GitHub Stats</text>
-    <g transform="translate(26, 55)"><path d="M8 1.5l1.95 3.95 4.35.63-3.15 3.07.74 4.35L8 11.45 4.11 13.5l.74-4.35L1.7 6.08l4.35-.63L8 1.5z" stroke="#64D2FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="52" y="66" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total Stars</text><text x="248" y="66" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">26</text><g transform="translate(26, 83)"><path d="M8 5a3 3 0 100 6 3 3 0 000-6zm-6.5 3h3.5m6 0h3.5" stroke="#64D2FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="52" y="94" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total Commits</text><text x="248" y="94" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">996</text><g transform="translate(26, 111)"><path d="M5 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0 3v6m6-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0-3v3m0-3A2.5 2.5 0 008.5 4H8" stroke="#64D2FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="52" y="122" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total PRs</text><text x="248" y="122" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">170</text><g transform="translate(26, 139)"><path d="M8 2a6 6 0 100 12A6 6 0 008 2zm0 3.5v3m0 2.2v.3" stroke="#64D2FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="52" y="150" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total Issues</text><text x="248" y="150" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">13</text><g transform="translate(26, 167)"><path d="M3 2.5h8.5a1.5 1.5 0 011.5 1.5v9.5H4.5A1.5 1.5 0 013 12V2.5zm0 8.5h10" stroke="#64D2FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="52" y="178" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Contributed to</text><text x="248" y="178" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">2</text>
+    <!-- Header -->
+    <g transform="translate(24, 21)">
+      <path d="M8 1.5l1.95 3.95 4.35.63-3.15 3.07.74 4.35L8 11.45 4.11 13.5l.74-4.35L1.7 6.08l4.35-.63L8 1.5z"
+            stroke="#8B949E" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="46" y="34" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.2">GitHub Stats</text>
+    <g transform="translate(148, 22)">
+      <circle cx="6.5" cy="6.5" r="5.5" stroke="#6E7681" stroke-width="1.2" fill="none"/>
+      <path d="M6.5 5.8v3.2m0-5.1v.3" stroke="#6E7681" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(24, 57)"><path d="M8 1.5l1.95 3.95 4.35.63-3.15 3.07.74 4.35L8 11.45 4.11 13.5l.74-4.35L1.7 6.08l4.35-.63L8 1.5z" stroke="#E3B341" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="48" y="69" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total Stars</text><text x="254" y="69" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">26</text><line x1="24" y1="80" x2="254" y2="80" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><g transform="translate(24, 88)"><path d="M8 5a3 3 0 100 6 3 3 0 000-6zm-6.5 3h3.5m6 0h3.5" stroke="#39C5CF" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="48" y="100" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total Commits</text><text x="254" y="100" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">997</text><line x1="24" y1="111" x2="254" y2="111" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><g transform="translate(24, 119)"><path d="M5 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0 3v6m6-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0-3v3m0-3A2.5 2.5 0 008.5 4H8" stroke="#A371F7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="48" y="131" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total PRs</text><text x="254" y="131" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">170</text><line x1="24" y1="142" x2="254" y2="142" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><g transform="translate(24, 150)"><path d="M8 2a6 6 0 100 12A6 6 0 008 2zm0 3.2v3.2m0 2.3v.3" stroke="#F78166" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="48" y="162" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Total Issues</text><text x="254" y="162" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">13</text><line x1="24" y1="173" x2="254" y2="173" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><g transform="translate(24, 181)"><path d="M3 2.5h8.5a1.5 1.5 0 011.5 1.5v9.5H4.5A1.5 1.5 0 013 12V2.5zm0 8.5h10" stroke="#79C0FF" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="48" y="193" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Contributed to</text><text x="254" y="193" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">2</text>
+
+    <!-- Concentric Glass Radar + Luminous Octocat -->
     <g transform="translate(362, 114)">
-      <circle cx="0" cy="0" r="54" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
-      <circle cx="0" cy="0" r="46" fill="url(#st-octo)" fill-opacity="0.14"/>
-      <g transform="translate(-38, -38) scale(3.16)" filter="url(#st-glow)">
+      <circle cx="0" cy="0" r="64" stroke="#7DD3FC" stroke-opacity="0.11" stroke-width="1" fill="none"/>
+      <circle cx="0" cy="0" r="52" stroke="#7DD3FC" stroke-opacity="0.20" stroke-width="1.2" fill="#FFFFFF" fill-opacity="0.02"/>
+      <circle cx="0" cy="0" r="41" stroke="#E0F2FE" stroke-opacity="0.26" stroke-width="1.2" fill="#0B111A" fill-opacity="0.55"/>
+
+      <!-- Tiny glowing orbital dots -->
+      <circle cx="44" cy="-27" r="2.2" fill="#7DD3FC" fill-opacity="0.85"/>
+      <circle cx="-48" cy="20" r="1.8" fill="#5EEAD4" fill-opacity="0.75"/>
+      <circle cx="24" cy="59" r="1.6" fill="#93C5FD" fill-opacity="0.7"/>
+
+      <!-- Dark backing disc + bright Octocat mark -->
+      <circle cx="0" cy="0" r="32.5" fill="#131A24"/>
+      <g transform="translate(-33, -33) scale(2.75)" filter="url(#st-glow)">
         <path fill="url(#st-octo)" d="M12 .5A11.5 11.5 0 008.36 22.9c.58.1.79-.25.79-.56v-2.1c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.06.79 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/>
       </g>
     </g>

@@ -1,50 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="210" viewBox="0 0 460 210" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="218" viewBox="0 0 460 218" fill="none">
   <defs>
     <clipPath id="lg-clip">
-      <rect x="0.75" y="0.75" width="458.5" height="208.5" rx="20"/>
+      <rect x="0.75" y="0.75" width="458.5" height="216.5" rx="16"/>
     </clipPath>
-    <linearGradient id="lg-bg" x1="0" y1="0" x2="460" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B101B"/>
-      <stop offset="55%" stop-color="#0D1320"/>
-      <stop offset="100%" stop-color="#090D16"/>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="460" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11151C"/>
+      <stop offset="50%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0A0D12"/>
     </linearGradient>
-    <linearGradient id="lg-glass" x1="0" y1="0" x2="460" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.065"/>
-    </linearGradient>
-    <linearGradient id="lg-sheen" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+    <linearGradient id="lg-sheen" x1="0" y1="0" x2="0" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="lg-border" x1="0" y1="0" x2="460" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.26"/>
+    <linearGradient id="lg-border" x1="0" y1="0" x2="460" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.13"/>
     </linearGradient>
-    <filter id="lg-blur" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="38"/>
-    </filter>
+    
+    <radialGradient id="lg-halo" cx="368" cy="114" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#14B8A6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
     
   </defs>
 
   <g clip-path="url(#lg-clip)">
-    <rect x="0" y="0" width="460" height="210" fill="url(#lg-bg)"/>
-    <g filter="url(#lg-blur)">
-      <circle cx="400" cy="35" r="90" fill="#30D5C8" fill-opacity="0.26"/><circle cx="70" cy="185" r="85" fill="#0A84FF" fill-opacity="0.24"/><circle cx="250" cy="95" r="70" fill="#5E5CE6" fill-opacity="0.14"/>
-    </g>
-    <rect x="0" y="0" width="460" height="210" fill="url(#lg-glass)"/>
-    <ellipse cx="161.0" cy="-10" rx="253.0" ry="78" fill="url(#lg-sheen)"/>
+    <rect x="0" y="0" width="460" height="218" fill="url(#lg-bg)"/>
+    <circle cx="368" cy="114" r="78" fill="url(#lg-halo)"/>
+    <rect x="0" y="0" width="460" height="75" fill="url(#lg-sheen)"/>
   </g>
 
-  <rect x="0.75" y="0.75" width="458.5" height="208.5" rx="20" stroke="url(#lg-border)" stroke-width="1.25"/>
+  <rect x="0.75" y="0.75" width="458.5" height="216.5" rx="16" stroke="url(#lg-border)" stroke-width="1"/>
   
-    <text x="26" y="37" fill="#64D2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2">Top Languages</text>
-    <circle cx="32" cy="62" r="5" fill="#DA5B0B"/><text x="48" y="66" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Jupyter Notebook</text><text x="242" y="66" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">51.3%</text><circle cx="32" cy="90" r="5" fill="#00B4AB"/><text x="48" y="94" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Dart</text><text x="242" y="94" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">23.4%</text><circle cx="32" cy="118" r="5" fill="#e34c26"/><text x="48" y="122" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">HTML</text><text x="242" y="122" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">11.3%</text><circle cx="32" cy="146" r="5" fill="#3178c6"/><text x="48" y="150" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">TypeScript</text><text x="242" y="150" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">11.3%</text><circle cx="32" cy="174" r="5" fill="#336790"/><text x="48" y="178" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">PLpgSQL</text><text x="242" y="178" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">2.6%</text>
-    <circle cx="356" cy="114" r="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="15"/>
-    <circle cx="356" cy="114" r="52" fill="none" stroke="#DA5B0B" stroke-width="15" stroke-dasharray="165.16 326.73" stroke-dashoffset="-0.00" transform="rotate(-90 356 114)"/><circle cx="356" cy="114" r="52" fill="none" stroke="#00B4AB" stroke-width="15" stroke-dasharray="73.92 326.73" stroke-dashoffset="-167.76" transform="rotate(-90 356 114)"/><circle cx="356" cy="114" r="52" fill="none" stroke="#e34c26" stroke-width="15" stroke-dasharray="34.31 326.73" stroke-dashoffset="-244.28" transform="rotate(-90 356 114)"/><circle cx="356" cy="114" r="52" fill="none" stroke="#3178c6" stroke-width="15" stroke-dasharray="34.29 326.73" stroke-dashoffset="-281.19" transform="rotate(-90 356 114)"/><circle cx="356" cy="114" r="52" fill="none" stroke="#336790" stroke-width="15" stroke-dasharray="6.04 326.73" stroke-dashoffset="-318.08" transform="rotate(-90 356 114)"/>
-    <circle cx="356" cy="114" r="36" fill="#0B101B" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
-    <text x="356" y="113" text-anchor="middle" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">51%</text>
-    <text x="356" y="129" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Jupyter Notebook</text>
+    <!-- Header -->
+    <g transform="translate(24, 21)">
+      <path d="M5.5 3.5L1.5 8l4 4.5M10.5 3.5l4 4.5-4 4.5" stroke="#8B949E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="46" y="34" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.2">Top Languages</text>
+
+    <circle cx="29" cy="64.5" r="4.5" fill="#DA5B0B"/><text x="42" y="69" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Jupyter Notebook</text><rect x="176" y="61.5" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.09"/><rect x="176" y="61.5" width="24.6" height="5" rx="2.5" fill="#DA5B0B"/><text x="274" y="69" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">51.3%</text><line x1="24" y1="80" x2="274" y2="80" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><circle cx="29" cy="95.5" r="4.5" fill="#00B4AB"/><text x="42" y="100" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Dart</text><rect x="176" y="92.5" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.09"/><rect x="176" y="92.5" width="11.2" height="5" rx="2.5" fill="#00B4AB"/><text x="274" y="100" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">23.4%</text><line x1="24" y1="111" x2="274" y2="111" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><circle cx="29" cy="126.5" r="4.5" fill="#e34c26"/><text x="42" y="131" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">HTML</text><rect x="176" y="123.5" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.09"/><rect x="176" y="123.5" width="5.4" height="5" rx="2.5" fill="#e34c26"/><text x="274" y="131" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">11.3%</text><line x1="24" y1="142" x2="274" y2="142" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><circle cx="29" cy="157.5" r="4.5" fill="#3178c6"/><text x="42" y="162" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">TypeScript</text><rect x="176" y="154.5" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.09"/><rect x="176" y="154.5" width="5.4" height="5" rx="2.5" fill="#3178c6"/><text x="274" y="162" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">11.3%</text><line x1="24" y1="173" x2="274" y2="173" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/><circle cx="29" cy="188.5" r="4.5" fill="#336790"/><text x="42" y="193" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">PLpgSQL</text><rect x="176" y="185.5" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.09"/><rect x="176" y="185.5" width="4.0" height="5" rx="2.5" fill="#336790"/><text x="274" y="193" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">2.6%</text>
+
+    <!-- Donut Chart -->
+    <circle cx="368" cy="114" r="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="15"/>
+    <circle cx="368" cy="114" r="52" fill="none" stroke="#DA5B0B" stroke-width="15" stroke-dasharray="165.16 326.73" stroke-dashoffset="-0.00" transform="rotate(-90 368 114)"/><circle cx="368" cy="114" r="52" fill="none" stroke="#00B4AB" stroke-width="15" stroke-dasharray="73.92 326.73" stroke-dashoffset="-167.76" transform="rotate(-90 368 114)"/><circle cx="368" cy="114" r="52" fill="none" stroke="#e34c26" stroke-width="15" stroke-dasharray="34.31 326.73" stroke-dashoffset="-244.28" transform="rotate(-90 368 114)"/><circle cx="368" cy="114" r="52" fill="none" stroke="#3178c6" stroke-width="15" stroke-dasharray="34.29 326.73" stroke-dashoffset="-281.19" transform="rotate(-90 368 114)"/><circle cx="368" cy="114" r="52" fill="none" stroke="#336790" stroke-width="15" stroke-dasharray="6.04 326.73" stroke-dashoffset="-318.08" transform="rotate(-90 368 114)"/>
+    <circle cx="368" cy="114" r="39" fill="#0B0E14" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="368" y="116" text-anchor="middle" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">51.3%</text>
+    <text x="368" y="131" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="500">Jupyter Notebook</text>
     
 </svg>

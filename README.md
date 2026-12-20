@@ -43,23 +43,13 @@ I'm an **Application Developer & AI Engineer** building high-performance cross-p
 
 ## 📊 GitHub Stats
 
-<div align="center">
-  <table width="100%" border="0" cellspacing="0" cellpadding="6">
-    <tr>
-      <td width="50%" align="center" valign="middle">
-        <img width="100%" alt="Ahmad Raza's GitHub stats: commits, pull requests, issues, and stars" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/stats.svg" />
-      </td>
-      <td width="50%" align="center" valign="middle">
-        <img width="100%" alt="Top Languages" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/top-langs.svg" />
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center">
-        <img width="100%" alt="Contribution streak: total contributions, current streak, and longest streak" src="https://streak-stats.demolab.com?user=chahmedraza089&hide_border=true&card_width=900&card_height=180&background=00000000&stroke=30363d&ring=58a6ff&fire=ff6600&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=58a6ff&sideLabels=58a6ff&dates=8b949e&timezone=Asia/Karachi" />
-      </td>
-    </tr>
-  </table>
-</div>
+<p align="center">
+  <img width="49%" alt="Ahmad Raza's GitHub stats: commits, pull requests, issues, and stars" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/stats.svg" />
+  <img width="49%" alt="Top Languages" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/top-langs.svg" />
+</p>
+<p align="center">
+  <img width="99%" alt="Contribution streak: total contributions, current streak, and longest streak" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/streak.svg" />
+</p>
 
 ---
 

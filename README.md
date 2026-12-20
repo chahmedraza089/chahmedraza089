@@ -44,35 +44,29 @@ I'm an **Application Developer & AI Engineer** building high-performance cross-p
 ## 📊 GitHub Stats
 
 <div align="center">
-
-<table width="100%" border="0" cellspacing="0" cellpadding="6">
-  <tr>
-    <td width="50%" align="center" valign="center">
-        <img width="100%" alt="Ahmad Raza's GitHub stats: commits, pull requests, issues, and stars" src="https://raw.githubusercontent.com/chahmadraza89/chahmadraza89/main/profile-cards/stats.svg" />
+  <table width="100%" border="0" cellspacing="0" cellpadding="6">
+    <tr>
+      <td width="50%" align="center" valign="center">
+        <img width="100%" alt="Ahmad Raza's GitHub stats: commits, pull requests, issues, and stars" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/stats.svg" />
       </td>
       <td width="50%" align="center">
-        <img width="100%" alt="Top Languages" src="https://raw.githubusercontent.com/chahmadraza89/chahmadraza89/main/profile-cards/top-langs.svg" />
+        <img width="100%" alt="Top Languages" src="https://raw.githubusercontent.com/chahmedraza089/chahmedraza089/main/profile-cards/top-langs.svg" />
       </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img width="100%" alt="Contribution streak: total contributions, current streak, and longest streak" src="https://streak-stats.demolab.com/?user=chahmadraza89&hide_border=true&background=00000000&ring=8b5cf6&fire=e879f9&currStreakNum=c4b5fd&currStreakLabel=8b5cf6&sideNums=8b949e&sideLabels=8b949e&dates=6e7681&stroke=8b949e" />
-    </td>
-  </tr>
-</table>
-
+    </tr>
+    <tr>
+      <td colspan="2" align="center">
+        <img alt="Contribution streak: total contributions, current streak, and longest streak" src="https://streak-stats.demolab.com?user=chahmedraza089&theme=tokyonight&hide_border=true" />
+      </td>
+    </tr>
+  </table>
 </div>
 
 ---
 
 ## 📬 Let's Build Something Great
 
-<div align="center">
-
 Feel free to reach out for collaborations or just a tech chat!
 
 [![EMAIL](https://img.shields.io/badge/EMAIL-chahmadraza089%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:chahmadraza089@gmail.com)
-[![LINKEDIN](https://img.shields.io/badge/LINKEDIN-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chahmadraza89)
-[![GITHUB](https://img.shields.io/badge/GITHUB-%40chahmadraza89-24292e?style=for-the-badge&logo=github&logoColor=white&labelColor=6e40c9)](https://github.com/chahmadraza89)
-
-</div>
+[![LINKEDIN](https://img.shields.io/badge/LINKEDIN-in%2Fch--ahmad--raza-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ch-ahmad-raza)
+[![GITHUB](https://img.shields.io/badge/GITHUB-%40CHAHMEDRAZA089-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/chahmedraza089)

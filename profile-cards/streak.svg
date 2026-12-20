@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="195" viewBox="0 0 940 195" fill="none">
+  <defs>
+    <clipPath id="sk-clip">
+      <rect x="0.75" y="0.75" width="938.5" height="193.5" rx="20"/>
+    </clipPath>
+    <linearGradient id="sk-bg" x1="0" y1="0" x2="940" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="55%" stop-color="#0D1320"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="sk-glass" x1="0" y1="0" x2="940" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.065"/>
+    </linearGradient>
+    <linearGradient id="sk-sheen" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sk-border" x1="0" y1="0" x2="940" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.26"/>
+    </linearGradient>
+    <filter id="sk-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    
+    <linearGradient id="sk-ring" x1="428" y1="38" x2="512" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="52%" stop-color="#30D5C8"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <linearGradient id="sk-flame" x1="0" y1="0" x2="0" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD60A"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+    <linearGradient id="sk-div" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sk-ring-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+  </defs>
+
+  <g clip-path="url(#sk-clip)">
+    <rect x="0" y="0" width="940" height="195" fill="url(#sk-bg)"/>
+    <g filter="url(#sk-blur)">
+      <circle cx="155" cy="175" r="105" fill="#0A84FF" fill-opacity="0.24"/><circle cx="470" cy="40" r="120" fill="#30D5C8" fill-opacity="0.22"/><circle cx="790" cy="165" r="105" fill="#5E5CE6" fill-opacity="0.24"/>
+    </g>
+    <rect x="0" y="0" width="940" height="195" fill="url(#sk-glass)"/>
+    <ellipse cx="329.0" cy="-10" rx="517.0" ry="78" fill="url(#sk-sheen)"/>
+  </g>
+
+  <rect x="0.75" y="0.75" width="938.5" height="193.5" rx="20" stroke="url(#sk-border)" stroke-width="1.25"/>
+  
+    <!-- Left: Total Contributions -->
+    <text x="160" y="84" text-anchor="middle" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.8">1,229</text>
+    <text x="160" y="120" text-anchor="middle" fill="#64D2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">Total Contributions</text>
+    <text x="160" y="146" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Apr 28, 2024 - Present</text>
+
+    <!-- Dividers -->
+    <rect x="318" y="34" width="1.2" height="128" fill="url(#sk-div)"/>
+    <rect x="622" y="34" width="1.2" height="128" fill="url(#sk-div)"/>
+
+    <!-- Center: Current Streak with Gradient Circle -->
+    <circle cx="470" cy="80" r="42" fill="#FFFFFF" fill-opacity="0.035" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="6"/>
+    <circle cx="470" cy="80" r="42" fill="none" stroke="url(#sk-ring)" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="225.89 263.89"
+            transform="rotate(-64 470 80)" filter="url(#sk-ring-glow)"/>
+
+    <!-- Flame Icon at top of ring -->
+    <g transform="translate(459, 24) scale(0.92)">
+      <path fill="url(#sk-flame)" d="M13.2 1.2c.4 3.4-1.7 5.6-3.3 7.4-1.4 1.6-2.5 3.1-2.5 5.3a5.8 5.8 0 0011.6 0c0-3.2-1.8-6-4-8.1-.1 1.7-.9 2.9-2 3.6.7-2.6.9-5.6.2-8.2z"/>
+    </g>
+
+    <text x="470" y="91" text-anchor="middle" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800">6</text>
+    <text x="470" y="150" text-anchor="middle" fill="#64D2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Current Streak</text>
+    <text x="470" y="172" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Dec 15 - Dec 20</text>
+
+    <!-- Right: Longest Streak -->
+    <text x="780" y="84" text-anchor="middle" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.8">21</text>
+    <text x="780" y="120" text-anchor="middle" fill="#64D2FF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">Longest Streak</text>
+    <text x="780" y="146" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Oct 5 - Oct 25</text>
+    
+</svg>

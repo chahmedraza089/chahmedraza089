@@ -9,51 +9,6 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-# Choose: "apple_blue", "vision_indigo", or "titanium_flame"
-PALETTE = "apple_blue"
-
-PALETTES = {
-    "apple_blue": {
-        "orb1": "#0A84FF",
-        "orb2": "#30D5C8",
-        "orb3": "#5E5CE6",
-        "accent": "#64D2FF",
-        "ring_start": "#0A84FF",
-        "ring_mid": "#30D5C8",
-        "ring_end": "#64D2FF",
-        "flame_top": "#FFD60A",
-        "flame_bot": "#FF6B00",
-        "icon_start": "#0A84FF",
-        "icon_end": "#30D5C8",
-    },
-    "vision_indigo": {
-        "orb1": "#5E5CE6",
-        "orb2": "#BF5AF2",
-        "orb3": "#30D5C8",
-        "accent": "#A78BFA",
-        "ring_start": "#BF5AF2",
-        "ring_mid": "#5E5CE6",
-        "ring_end": "#30D5C8",
-        "flame_top": "#FFD60A",
-        "flame_bot": "#FF375F",
-        "icon_start": "#BF5AF2",
-        "icon_end": "#5E5CE6",
-    },
-    "titanium_flame": {
-        "orb1": "#0A84FF",
-        "orb2": "#FF6600",
-        "orb3": "#636366",
-        "accent": "#70B5FF",
-        "ring_start": "#0A84FF",
-        "ring_mid": "#FF9F0A",
-        "ring_end": "#FF453A",
-        "flame_top": "#FFD60A",
-        "flame_bot": "#FF453A",
-        "icon_start": "#0A84FF",
-        "icon_end": "#FF6600",
-    },
-}
-
 PKT = timezone(timedelta(hours=5))  # Asia/Karachi
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
@@ -65,7 +20,7 @@ def graphql(query: str, variables: dict, token: str) -> dict:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "profile-glass-cards",
+            "User-Agent": "profile-obsidian-glass-cards",
         },
         method="POST",
     )
@@ -99,7 +54,6 @@ def fetch_profile_data(username: str, token: str) -> dict:
     if not user:
         raise RuntimeError(f"Could not resolve to a User with the login of '{username}'.")
 
-    # Paginate owned non-fork repositories for stars and languages
     repo_query = """
     query($login: String!, $cursor: String) {
       user(login: $login) {
@@ -134,12 +88,11 @@ def fetch_profile_data(username: str, token: str) -> dict:
             for edge in node["languages"]["edges"]:
                 name = edge["node"]["name"]
                 lang_sizes[name] = lang_sizes.get(name, 0) + edge["size"]
-                lang_colors[name] = edge["node"]["color"] or "#64D2FF"
+                lang_colors[name] = edge["node"]["color"] or "#58A6FF"
         if not repos["pageInfo"]["hasNextPage"]:
             break
         cursor = repos["pageInfo"]["endCursor"]
 
-    # Fetch contribution calendar across all active years
     year_query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
@@ -212,14 +165,13 @@ def compute_streaks(daily_counts: dict[str, int], created_at: str) -> dict:
         start_d = date.fromisoformat(created_at[:10])
         return {
             "total": 0,
-            "total_range": f"{fmt_date(start_d, today.year)} - Present",
+            "total_range": f"{fmt_date(start_d, today.year)} – Present",
             "current": 0,
             "current_range": fmt_date(today, today.year),
             "longest": 0,
             "longest_range": fmt_date(today, today.year),
         }
 
-    # Longest streak
     longest_len = 0
     longest_start = active_dates[0]
     longest_end = active_dates[0]
@@ -236,7 +188,6 @@ def compute_streaks(daily_counts: dict[str, int], created_at: str) -> dict:
     if run_len >= longest_len:
         longest_len, longest_start, longest_end = run_len, run_start, active_dates[-1]
 
-    # Current streak (counts today, or yesterday if no commit yet today)
     active_set = set(active_dates)
     if today in active_set:
         end_d = today
@@ -256,18 +207,18 @@ def compute_streaks(daily_counts: dict[str, int], created_at: str) -> dict:
         curr_range = (
             fmt_date(end_d, today.year)
             if start_d == end_d
-            else f"{fmt_date(start_d, today.year)} - {fmt_date(end_d, today.year)}"
+            else f"{fmt_date(start_d, today.year)} – {fmt_date(end_d, today.year)}"
         )
 
     long_range = (
         fmt_date(longest_end, today.year)
         if longest_start == longest_end
-        else f"{fmt_date(longest_start, today.year)} - {fmt_date(longest_end, today.year)}"
+        else f"{fmt_date(longest_start, today.year)} – {fmt_date(longest_end, today.year)}"
     )
 
     return {
         "total": total_contributions,
-        "total_range": f"{fmt_date(active_dates[0], today.year)} - Present",
+        "total_range": f"{fmt_date(active_dates[0], today.year)} – Present",
         "current": curr_len,
         "current_range": curr_range,
         "longest": longest_len,
@@ -275,108 +226,124 @@ def compute_streaks(daily_counts: dict[str, int], created_at: str) -> dict:
     }
 
 
-def glass_shell(uid: str, w: int, h: int, pal: dict, orbs_svg: str, inner_svg: str, extra_defs: str = "") -> str:
+def obsidian_card_shell(uid: str, w: int, h: int, bg_decor: str, inner_svg: str, extra_defs: str = "") -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">
   <defs>
     <clipPath id="{uid}-clip">
-      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="20"/>
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16"/>
     </clipPath>
     <linearGradient id="{uid}-bg" x1="0" y1="0" x2="{w}" y2="{h}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B101B"/>
-      <stop offset="55%" stop-color="#0D1320"/>
-      <stop offset="100%" stop-color="#090D16"/>
+      <stop offset="0%" stop-color="#11151C"/>
+      <stop offset="50%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0A0D12"/>
     </linearGradient>
-    <linearGradient id="{uid}-glass" x1="0" y1="0" x2="{w}" y2="{h}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
-      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.065"/>
-    </linearGradient>
-    <linearGradient id="{uid}-sheen" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+    <linearGradient id="{uid}-sheen" x1="0" y1="0" x2="0" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="{uid}-border" x1="0" y1="0" x2="{w}" y2="{h}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="{pal['accent']}" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.13"/>
     </linearGradient>
-    <filter id="{uid}-blur" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="38"/>
-    </filter>
     {extra_defs}
   </defs>
 
   <g clip-path="url(#{uid}-clip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-bg)"/>
-    <g filter="url(#{uid}-blur)">
-      {orbs_svg}
-    </g>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-glass)"/>
-    <ellipse cx="{w * 0.35:.1f}" cy="-10" rx="{w * 0.55:.1f}" ry="78" fill="url(#{uid}-sheen)"/>
+    {bg_decor}
+    <rect x="0" y="0" width="{w}" height="75" fill="url(#{uid}-sheen)"/>
   </g>
 
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="20" stroke="url(#{uid}-border)" stroke-width="1.25"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" stroke="url(#{uid}-border)" stroke-width="1"/>
   {inner_svg}
 </svg>
 """
 
 
-def render_stats_svg(data: dict, pal: dict) -> str:
-    w, h = 460, 210
+def render_stats_svg(data: dict) -> str:
+    w, h = 460, 218
     rows = [
-        ("Total Stars", f"{data['stars']:,}", "M8 1.5l1.95 3.95 4.35.63-3.15 3.07.74 4.35L8 11.45 4.11 13.5l.74-4.35L1.7 6.08l4.35-.63L8 1.5z"),
-        ("Total Commits", f"{data['commits']:,}", "M8 5a3 3 0 100 6 3 3 0 000-6zm-6.5 3h3.5m6 0h3.5"),
-        ("Total PRs", f"{data['prs']:,}", "M5 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0 3v6m6-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0-3v3m0-3A2.5 2.5 0 008.5 4H8"),
-        ("Total Issues", f"{data['issues']:,}", "M8 2a6 6 0 100 12A6 6 0 008 2zm0 3.5v3m0 2.2v.3"),
-        ("Contributed to", f"{data['contributed_to']:,}", "M3 2.5h8.5a1.5 1.5 0 011.5 1.5v9.5H4.5A1.5 1.5 0 013 12V2.5zm0 8.5h10"),
+        ("Total Stars", f"{data['stars']:,}", "#E3B341", "M8 1.5l1.95 3.95 4.35.63-3.15 3.07.74 4.35L8 11.45 4.11 13.5l.74-4.35L1.7 6.08l4.35-.63L8 1.5z"),
+        ("Total Commits", f"{data['commits']:,}", "#39C5CF", "M8 5a3 3 0 100 6 3 3 0 000-6zm-6.5 3h3.5m6 0h3.5"),
+        ("Total PRs", f"{data['prs']:,}", "#A371F7", "M5 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0 3v6m6-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0-3v3m0-3A2.5 2.5 0 008.5 4H8"),
+        ("Total Issues", f"{data['issues']:,}", "#F78166", "M8 2a6 6 0 100 12A6 6 0 008 2zm0 3.2v3.2m0 2.3v.3"),
+        ("Contributed to", f"{data['contributed_to']:,}", "#79C0FF", "M3 2.5h8.5a1.5 1.5 0 011.5 1.5v9.5H4.5A1.5 1.5 0 013 12V2.5zm0 8.5h10"),
     ]
 
     rows_svg = []
-    for i, (label, val, path_d) in enumerate(rows):
-        y = 66 + i * 28
+    for i, (label, val, icon_color, path_d) in enumerate(rows):
+        y = 69 + i * 31
         rows_svg.append(
-            f'<g transform="translate(26, {y - 11})">'
-            f'<path d="{path_d}" stroke="{pal["accent"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+            f'<g transform="translate(24, {y - 12})">'
+            f'<path d="{path_d}" stroke="{icon_color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
             f'</g>'
-            f'<text x="52" y="{y}" fill="#C9D1D9" font-family="{FONT}" font-size="13.5" font-weight="500">{html.escape(label)}</text>'
-            f'<text x="248" y="{y}" text-anchor="end" fill="#F0F6FC" font-family="{FONT}" font-size="14" font-weight="700">{html.escape(val)}</text>'
+            f'<text x="48" y="{y}" fill="#C9D1D9" font-family="{FONT}" font-size="13.5" font-weight="500">{html.escape(label)}</text>'
+            f'<text x="254" y="{y}" text-anchor="end" fill="#F0F6FC" font-family="{FONT}" font-size="14" font-weight="700">{html.escape(val)}</text>'
         )
+        if i < len(rows) - 1:
+            rows_svg.append(
+                f'<line x1="24" y1="{y + 11}" x2="254" y2="{y + 11}" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>'
+            )
 
-    extra_defs = f"""
-    <linearGradient id="st-octo" x1="315" y1="62" x2="415" y2="162" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{pal['icon_start']}"/>
-      <stop offset="100%" stop-color="{pal['icon_end']}"/>
+    extra_defs = """
+    <radialGradient id="st-halo" cx="362" cy="114" r="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="st-octo" x1="328" y1="80" x2="396" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F7FF"/>
+      <stop offset="55%" stop-color="#A5E3F9"/>
+      <stop offset="100%" stop-color="#60C5E8"/>
     </linearGradient>
-    <filter id="st-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="8" result="b"/>
+    <filter id="st-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     """
 
-    orbs = (
-        f'<circle cx="65" cy="30" r="85" fill="{pal["orb1"]}" fill-opacity="0.28"/>'
-        f'<circle cx="400" cy="185" r="95" fill="{pal["orb2"]}" fill-opacity="0.22"/>'
-        f'<circle cx="240" cy="120" r="70" fill="{pal["orb3"]}" fill-opacity="0.14"/>'
-    )
+    bg_decor = '<circle cx="362" cy="114" r="82" fill="url(#st-halo)"/>'
 
     inner = f"""
-    <text x="26" y="37" fill="{pal['accent']}" font-family="{FONT}" font-size="17" font-weight="700" letter-spacing="-0.2">GitHub Stats</text>
+    <!-- Header -->
+    <g transform="translate(24, 21)">
+      <path d="M8 1.5l1.95 3.95 4.35.63-3.15 3.07.74 4.35L8 11.45 4.11 13.5l.74-4.35L1.7 6.08l4.35-.63L8 1.5z"
+            stroke="#8B949E" stroke-width="1.35" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="46" y="34" fill="#F0F6FC" font-family="{FONT}" font-size="15.5" font-weight="600" letter-spacing="-0.2">GitHub Stats</text>
+    <g transform="translate(148, 22)">
+      <circle cx="6.5" cy="6.5" r="5.5" stroke="#6E7681" stroke-width="1.2" fill="none"/>
+      <path d="M6.5 5.8v3.2m0-5.1v.3" stroke="#6E7681" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
+
     {''.join(rows_svg)}
+
+    <!-- Concentric Glass Radar + Luminous Octocat -->
     <g transform="translate(362, 114)">
-      <circle cx="0" cy="0" r="54" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
-      <circle cx="0" cy="0" r="46" fill="url(#st-octo)" fill-opacity="0.14"/>
-      <g transform="translate(-38, -38) scale(3.16)" filter="url(#st-glow)">
+      <circle cx="0" cy="0" r="64" stroke="#7DD3FC" stroke-opacity="0.11" stroke-width="1" fill="none"/>
+      <circle cx="0" cy="0" r="52" stroke="#7DD3FC" stroke-opacity="0.20" stroke-width="1.2" fill="#FFFFFF" fill-opacity="0.02"/>
+      <circle cx="0" cy="0" r="41" stroke="#E0F2FE" stroke-opacity="0.26" stroke-width="1.2" fill="#0B111A" fill-opacity="0.55"/>
+
+      <!-- Tiny glowing orbital dots -->
+      <circle cx="44" cy="-27" r="2.2" fill="#7DD3FC" fill-opacity="0.85"/>
+      <circle cx="-48" cy="20" r="1.8" fill="#5EEAD4" fill-opacity="0.75"/>
+      <circle cx="24" cy="59" r="1.6" fill="#93C5FD" fill-opacity="0.7"/>
+
+      <!-- Dark backing disc + bright Octocat mark -->
+      <circle cx="0" cy="0" r="32.5" fill="#131A24"/>
+      <g transform="translate(-33, -33) scale(2.75)" filter="url(#st-glow)">
         <path fill="url(#st-octo)" d="M12 .5A11.5 11.5 0 008.36 22.9c.58.1.79-.25.79-.56v-2.1c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.06.79 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/>
       </g>
     </g>
     """
-    return glass_shell("st", w, h, pal, orbs, inner, extra_defs)
+    return obsidian_card_shell("st", w, h, bg_decor, inner, extra_defs)
 
 
-def render_langs_svg(data: dict, pal: dict) -> str:
-    w, h = 460, 210
+def render_langs_svg(data: dict) -> str:
+    w, h = 460, 218
     langs = data["languages"]
-    cx, cy, r = 356, 114, 52
+    cx, cy, r = 368, 114, 52
     circ = 2 * math.pi * r
     gap = 2.6 if len(langs) > 1 else 0.0
 
@@ -384,15 +351,26 @@ def render_langs_svg(data: dict, pal: dict) -> str:
     arcs_svg = []
     offset = 0.0
     for i, lang in enumerate(langs):
-        y = 66 + i * 28
-        name = html.escape(lang["name"])
+        y = 69 + i * 31
+        raw_name = lang["name"]
+        display_name = raw_name if len(raw_name) <= 16 else raw_name[:15] + "…"
+        name = html.escape(display_name)
         color = html.escape(lang["color"])
         pct = lang["pct"]
+        bar_w = max(4.0, (pct / 100.0) * 48.0)
+
         rows_svg.append(
-            f'<circle cx="32" cy="{y - 4}" r="5" fill="{color}"/>'
-            f'<text x="48" y="{y}" fill="#D0D7DE" font-family="{FONT}" font-size="13.5" font-weight="500">{name}</text>'
-            f'<text x="242" y="{y}" text-anchor="end" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="600">{pct:.1f}%</text>'
+            f'<circle cx="29" cy="{y - 4.5}" r="4.5" fill="{color}"/>'
+            f'<text x="42" y="{y}" fill="#D0D7DE" font-family="{FONT}" font-size="13" font-weight="500">{name}</text>'
+            f'<rect x="176" y="{y - 7.5}" width="48" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.09"/>'
+            f'<rect x="176" y="{y - 7.5}" width="{bar_w:.1f}" height="5" rx="2.5" fill="{color}"/>'
+            f'<text x="274" y="{y}" text-anchor="end" fill="#8B949E" font-family="{FONT}" font-size="12" font-weight="600">{pct:.1f}%</text>'
         )
+        if i < len(langs) - 1:
+            rows_svg.append(
+                f'<line x1="24" y1="{y + 11}" x2="274" y2="{y + 11}" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>'
+            )
+
         seg = (pct / 100.0) * circ
         arc_len = max(seg - gap, 1.5)
         arcs_svg.append(
@@ -402,115 +380,161 @@ def render_langs_svg(data: dict, pal: dict) -> str:
         )
         offset += seg
 
-    top_name = html.escape(langs[0]["name"]) if langs else "Code"
-    top_pct = f"{langs[0]['pct']:.0f}%" if langs else "—"
+    top_raw = langs[0]["name"] if langs else "Code"
+    top_name = html.escape(top_raw if len(top_raw) <= 17 else top_raw[:16] + "…")
+    top_pct = f"{langs[0]['pct']:.1f}%" if langs else "—"
+    top_name_size = "9.2" if len(top_raw) > 12 else "10.5"
 
-    orbs = (
-        f'<circle cx="400" cy="35" r="90" fill="{pal["orb2"]}" fill-opacity="0.26"/>'
-        f'<circle cx="70" cy="185" r="85" fill="{pal["orb1"]}" fill-opacity="0.24"/>'
-        f'<circle cx="250" cy="95" r="70" fill="{pal["orb3"]}" fill-opacity="0.14"/>'
-    )
+    extra_defs = """
+    <radialGradient id="lg-halo" cx="368" cy="114" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#14B8A6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    """
+    bg_decor = '<circle cx="368" cy="114" r="78" fill="url(#lg-halo)"/>'
 
     inner = f"""
-    <text x="26" y="37" fill="{pal['accent']}" font-family="{FONT}" font-size="17" font-weight="700" letter-spacing="-0.2">Top Languages</text>
+    <!-- Header -->
+    <g transform="translate(24, 21)">
+      <path d="M5.5 3.5L1.5 8l4 4.5M10.5 3.5l4 4.5-4 4.5" stroke="#8B949E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="46" y="34" fill="#F0F6FC" font-family="{FONT}" font-size="15.5" font-weight="600" letter-spacing="-0.2">Top Languages</text>
+
     {''.join(rows_svg)}
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="15"/>
+
+    <!-- Donut Chart -->
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="15"/>
     {''.join(arcs_svg)}
-    <circle cx="{cx}" cy="{cy}" r="36" fill="#0B101B" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
-    <text x="{cx}" y="{cy - 1}" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="17" font-weight="700">{top_pct}</text>
-    <text x="{cx}" y="{cy + 15}" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="10.5" font-weight="600">{top_name}</text>
+    <circle cx="{cx}" cy="{cy}" r="39" fill="#0B0E14" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="{cx}" y="{cy + 2}" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="18" font-weight="700">{top_pct}</text>
+    <text x="{cx}" y="{cy + 17}" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="{top_name_size}" font-weight="500">{top_name}</text>
     """
-    return glass_shell("lg", w, h, pal, orbs, inner)
+    return obsidian_card_shell("lg", w, h, bg_decor, inner, extra_defs)
 
 
-def render_streak_svg(data: dict, pal: dict) -> str:
-    w, h = 940, 195
+def render_streak_svg(data: dict) -> str:
+    w, h = 940, 202
     s = data["streak"]
-    cx, cy, r = 470, 80, 42
+    cx, cy, r = 470, 78, 42
     circ = 2 * math.pi * r
-    notch = 38.0
+    notch = 40.0
     arc = circ - notch
 
+    # Subtle green GitHub contribution mosaic fading in bottom-left corner
+    greens = ["#0E4429", "#006D32", "#26A641", "#39D353"]
+    mosaic = []
+    cols, rows_n = 11, 7
+    cell, gap_px = 6.5, 3.0
+    start_x, start_y = 14.0, h - (rows_n * (cell + gap_px)) - 10.0
+    for row in range(rows_n):
+        for col in range(cols):
+            # Distance from bottom-left corner (0 at bottom-left, larger toward top-right)
+            dist = (col / cols) * 0.95 + ((rows_n - 1 - row) / rows_n) * 0.95
+            if dist > 1.08:
+                continue
+            level = (row * 5 + col * 3) % len(greens)
+            opacity = max(0.06, (1.0 - dist * 0.85) * 0.55)
+            mx = start_x + col * (cell + gap_px)
+            my = start_y + row * (cell + gap_px)
+            mosaic.append(
+                f'<rect x="{mx:.1f}" y="{my:.1f}" width="{cell}" height="{cell}" rx="1.5" '
+                f'fill="{greens[level]}" fill-opacity="{opacity:.2f}"/>'
+            )
+
     extra_defs = f"""
+    <radialGradient id="sk-center-glow" cx="{cx}" cy="{cy}" r="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="sk-ring" x1="{cx - r}" y1="{cy - r}" x2="{cx + r}" y2="{cy + r}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{pal['ring_start']}"/>
-      <stop offset="52%" stop-color="{pal['ring_mid']}"/>
-      <stop offset="100%" stop-color="{pal['ring_end']}"/>
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
     </linearGradient>
     <linearGradient id="sk-flame" x1="0" y1="0" x2="0" y2="24" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{pal['flame_top']}"/>
-      <stop offset="100%" stop-color="{pal['flame_bot']}"/>
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="55%" stop-color="#FF7A00"/>
+      <stop offset="100%" stop-color="#FF3B30"/>
     </linearGradient>
     <linearGradient id="sk-div" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <filter id="sk-ring-glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="b"/>
+    <filter id="sk-ring-glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sk-flame-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     """
 
-    orbs = (
-        f'<circle cx="155" cy="175" r="105" fill="{pal["orb1"]}" fill-opacity="0.24"/>'
-        f'<circle cx="470" cy="40" r="120" fill="{pal["orb2"]}" fill-opacity="0.22"/>'
-        f'<circle cx="790" cy="165" r="105" fill="{pal["orb3"]}" fill-opacity="0.24"/>'
-    )
+    bg_decor = f'<circle cx="{cx}" cy="{cy}" r="96" fill="url(#sk-center-glow)"/>' + "".join(mosaic)
+
+    # Center the Longest Streak number + medal icon together cleanly
+    longest_str = str(s["longest"])
+    num_half_w = len(longest_str) * 10.5
+    medal_x = 775 + num_half_w + 4
 
     inner = f"""
     <!-- Left: Total Contributions -->
-    <text x="160" y="84" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="34" font-weight="800" letter-spacing="-0.8">{s['total']:,}</text>
-    <text x="160" y="120" text-anchor="middle" fill="{pal['accent']}" font-family="{FONT}" font-size="14.5" font-weight="600">Total Contributions</text>
-    <text x="160" y="146" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="500">{html.escape(s['total_range'])}</text>
+    <text x="165" y="88" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="36" font-weight="800" letter-spacing="-0.8">{s['total']:,}</text>
+    <text x="165" y="120" text-anchor="middle" fill="#56D4DD" font-family="{FONT}" font-size="14.5" font-weight="600">Total Contributions</text>
+    <text x="165" y="143" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="500">{html.escape(s['total_range'])}</text>
 
-    <!-- Dividers -->
-    <rect x="318" y="34" width="1.2" height="128" fill="url(#sk-div)"/>
-    <rect x="622" y="34" width="1.2" height="128" fill="url(#sk-div)"/>
+    <!-- Subtle Vertical Dividers -->
+    <rect x="318" y="34" width="1" height="134" fill="url(#sk-div)"/>
+    <rect x="622" y="34" width="1" height="134" fill="url(#sk-div)"/>
 
     <!-- Center: Current Streak with Gradient Circle -->
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF" fill-opacity="0.035" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="6"/>
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#sk-ring)" stroke-width="6"
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="#0B0F17" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="6.5"/>
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#sk-ring)" stroke-width="6.5"
             stroke-linecap="round" stroke-dasharray="{arc:.2f} {circ:.2f}"
-            transform="rotate(-64 {cx} {cy})" filter="url(#sk-ring-glow)"/>
+            transform="rotate(-62 {cx} {cy})" filter="url(#sk-ring-glow)"/>
 
-    <!-- Flame Icon at top of ring -->
-    <g transform="translate({cx - 11}, {cy - r - 14}) scale(0.92)">
+    <!-- Glowing Flame Icon -->
+    <g transform="translate({cx - 11.5}, {cy - r - 14}) scale(0.95)" filter="url(#sk-flame-glow)">
       <path fill="url(#sk-flame)" d="M13.2 1.2c.4 3.4-1.7 5.6-3.3 7.4-1.4 1.6-2.5 3.1-2.5 5.3a5.8 5.8 0 0011.6 0c0-3.2-1.8-6-4-8.1-.1 1.7-.9 2.9-2 3.6.7-2.6.9-5.6.2-8.2z"/>
     </g>
 
-    <text x="{cx}" y="{cy + 11}" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="32" font-weight="800">{s['current']}</text>
-    <text x="{cx}" y="150" text-anchor="middle" fill="{pal['accent']}" font-family="{FONT}" font-size="14.5" font-weight="700">Current Streak</text>
-    <text x="{cx}" y="172" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="500">{html.escape(s['current_range'])}</text>
+    <text x="{cx}" y="{cy + 12}" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="33" font-weight="800">{s['current']}</text>
+    <text x="{cx}" y="152" text-anchor="middle" fill="#67E8F9" font-family="{FONT}" font-size="14.5" font-weight="700">Current Streak</text>
+    <text x="{cx}" y="174" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="500">{html.escape(s['current_range'])}</text>
 
-    <!-- Right: Longest Streak -->
-    <text x="780" y="84" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="34" font-weight="800" letter-spacing="-0.8">{s['longest']}</text>
-    <text x="780" y="120" text-anchor="middle" fill="{pal['accent']}" font-family="{FONT}" font-size="14.5" font-weight="600">Longest Streak</text>
-    <text x="780" y="146" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="500">{html.escape(s['longest_range'])}</text>
+    <!-- Right: Longest Streak + Ribbon/Medal Icon -->
+    <text x="765" y="88" text-anchor="middle" fill="#F0F6FC" font-family="{FONT}" font-size="36" font-weight="800" letter-spacing="-0.8">{longest_str}</text>
+    <g transform="translate({medal_x:.1f}, 64)">
+      <circle cx="8" cy="7" r="5.5" stroke="#8B949E" stroke-width="1.5" fill="none"/>
+      <path d="M5.2 11.8L4 19l4-2.2L12 19l-1.2-7.2" stroke="#8B949E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="775" y="120" text-anchor="middle" fill="#E6EDF3" font-family="{FONT}" font-size="14.5" font-weight="600">Longest Streak</text>
+    <text x="775" y="143" text-anchor="middle" fill="#8B949E" font-family="{FONT}" font-size="12.5" font-weight="500">{html.escape(s['longest_range'])}</text>
     """
-    return glass_shell("sk", w, h, pal, orbs, inner, extra_defs)
+    return obsidian_card_shell("sk", w, h, bg_decor, inner, extra_defs)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Apple Glassmorphism GitHub profile SVG cards.")
+    parser = argparse.ArgumentParser(description="Generate obsidian glass GitHub profile SVG cards.")
     parser.add_argument("--user", default="chahmedraza089", help="GitHub username")
     parser.add_argument("--out", default="profile-cards", help="Output directory")
-    parser.add_argument("--palette", default=PALETTE, choices=list(PALETTES.keys()))
     args = parser.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or os.environ.get("TOKEN")
     if not token:
         sys.exit("Missing GITHUB_TOKEN environment variable.")
 
-    pal = PALETTES[args.palette]
     data = fetch_profile_data(args.user, token)
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "stats.svg").write_text(render_stats_svg(data, pal), encoding="utf-8")
-    (out_dir / "top-langs.svg").write_text(render_langs_svg(data, pal), encoding="utf-8")
-    (out_dir / "streak.svg").write_text(render_streak_svg(data, pal), encoding="utf-8")
-    print(f"Generated glassmorphism cards for {args.user} in {out_dir}/")
+    (out_dir / "stats.svg").write_text(render_stats_svg(data), encoding="utf-8")
+    (out_dir / "top-langs.svg").write_text(render_langs_svg(data), encoding="utf-8")
+    (out_dir / "streak.svg").write_text(render_streak_svg(data), encoding="utf-8")
+    print(f"Generated obsidian glass cards for {args.user} in {out_dir}/")
 
 
 if __name__ == "__main__":

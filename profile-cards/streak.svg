@@ -64,7 +64,7 @@
   
     <!-- Left: Total Contributions -->
     <text x="165" y="92" text-anchor="middle" fill="url(#sk-glass-num)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.45"
-          font-family="'SF Pro Rounded', 'SF Pro Display', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="300" letter-spacing="-1.6">1,236</text>
+          font-family="'SF Pro Rounded', 'SF Pro Display', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="300" letter-spacing="-1.6">1,239</text>
     <text x="165" y="126" text-anchor="middle" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" letter-spacing="1.4">TOTAL CONTRIBUTIONS</text>
     <text x="165" y="148" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">Apr 28, 2024 – Present</text>
 
@@ -85,9 +85,9 @@
     </g>
 
     <text x="470" y="91" text-anchor="middle" fill="url(#sk-glass-num)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="0.45"
-          font-family="'SF Pro Rounded', 'SF Pro Display', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="300" letter-spacing="-1.0">8</text>
+          font-family="'SF Pro Rounded', 'SF Pro Display', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="300" letter-spacing="-1.0">9</text>
     <text x="470" y="155" text-anchor="middle" fill="#F6C89F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="600" letter-spacing="1.6">CURRENT STREAK</text>
-    <text x="470" y="176" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">Dec 15 – Dec 22</text>
+    <text x="470" y="176" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">Dec 15 – Dec 23</text>
 
     <!-- Right: Longest Streak + Subtle Medal Icon -->
     <text x="768" y="92" text-anchor="middle" fill="url(#sk-glass-num)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.45"

@@ -85,9 +85,9 @@
     </g>
 
     <text x="470" y="91" text-anchor="middle" fill="url(#sk-glass-num)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="0.45"
-          font-family="'SF Pro Rounded', 'SF Pro Display', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="300" letter-spacing="-1.0">16</text>
+          font-family="'SF Pro Rounded', 'SF Pro Display', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="300" letter-spacing="-1.0">0</text>
     <text x="470" y="155" text-anchor="middle" fill="#F6C89F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="600" letter-spacing="1.6">CURRENT STREAK</text>
-    <text x="470" y="176" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">Dec 15 – Dec 30</text>
+    <text x="470" y="176" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">No active streak</text>
 
     <!-- Right: Longest Streak + Subtle Medal Icon -->
     <text x="768" y="92" text-anchor="middle" fill="url(#sk-glass-num)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.45"
@@ -97,6 +97,6 @@
       <path d="M4.8 11L3.8 17.8 7.5 15.8 11.2 17.8 10.2 11" stroke="#8B949E" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </g>
     <text x="775" y="126" text-anchor="middle" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" letter-spacing="1.4">LONGEST STREAK</text>
-    <text x="775" y="148" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">Oct 5 – Oct 25</text>
+    <text x="775" y="148" text-anchor="middle" fill="#7D8590" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.2">Oct 5, 2026 – Oct 25, 2026</text>
     
 </svg>
